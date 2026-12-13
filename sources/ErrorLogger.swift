@@ -24,14 +24,17 @@ import Foundation
 class ErrorLogger {
     static let shared = ErrorLogger()
     private static let maxLogEntryLength = 8_192
+    private static let maxLogFileBytes: UInt64 = 1_048_576
+    private let lock = NSLock()
     private let fileManager = FileManager.default
     private let logURLOverride: URL?
     private lazy var logURL: URL? = {
         if let logURLOverride {
             return logURLOverride
         }
-        return fileManager.urls(for: .documentDirectory, in: .userDomainMask)
+        return fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask)
             .first?
+            .appendingPathComponent("WiserOne", isDirectory: true)
             .appendingPathComponent("appLog.txt")
     }()
     private static let timestampFormatter: DateFormatter = {
@@ -64,6 +67,8 @@ class ErrorLogger {
     func logError(_ error: Error, errorCode: Int? = nil, file: String = #file, method: String = #function) {
         assert(!file.isEmpty, "File metadata must not be empty.")
         assert(!method.isEmpty, "Method metadata must not be empty.")
+        lock.lock()
+        defer { lock.unlock() }
         let timestamp = Self.timestampFormatter.string(from: Date())
         let logString = buildLogString(
             timestamp: timestamp,
@@ -100,17 +105,25 @@ class ErrorLogger {
         }
 
         do {
-            // Check if file exists
+            try fileManager.createDirectory(
+                at: logURL.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+            // Check if file exists and cap size to prevent unbounded growth
             if !fileManager.fileExists(atPath: logURL.path) {
-                // Create a new file if it doesn't exist
                 try logString.write(to: logURL, atomically: true, encoding: .utf8)
             } else {
-                // If the file exists, append new content
-                let fileHandle = try FileHandle(forWritingTo: logURL)
-                defer { try? fileHandle.close() }
-                try fileHandle.seekToEnd()
-                if let data = logString.data(using: .utf8) {
-                    try fileHandle.write(contentsOf: data)
+                let attrs = try? fileManager.attributesOfItem(atPath: logURL.path)
+                let size = (attrs?[.size] as? NSNumber)?.uint64Value ?? 0
+                if size >= Self.maxLogFileBytes {
+                    try logString.write(to: logURL, atomically: true, encoding: .utf8)
+                } else {
+                    let fileHandle = try FileHandle(forWritingTo: logURL)
+                    defer { try? fileHandle.close() }
+                    try fileHandle.seekToEnd()
+                    if let data = logString.data(using: .utf8) {
+                        try fileHandle.write(contentsOf: data)
+                    }
                 }
             }
         } catch {

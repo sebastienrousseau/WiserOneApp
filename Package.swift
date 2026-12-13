@@ -1,4 +1,4 @@
-// swift-tools-version:5.9
+// swift-tools-version: 6.2
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "WiserOne",
     platforms: [
-        .macOS(.v13),
+        .macOS(.v14),
     ],
     products: [
         .library(
@@ -18,9 +18,13 @@ let package = Package(
             targets: ["WiserOne"]
         ),
     ],
+    dependencies: [
+        .package(url: "https://github.com/sebastienrousseau/SwiftCore.git", from: "0.0.4"),
+    ],
     targets: [
         .target(
             name: "WiserOneCore",
+            dependencies: [.product(name: "SwiftCore", package: "SwiftCore")],
             path: "sources/core"
         ),
         .executableTarget(
@@ -43,5 +47,6 @@ let package = Package(
             dependencies: ["WiserOne"],
             path: "tests/ui-tests"
         )
-    ]
+    ],
+    swiftLanguageModes: [.v5]
 )

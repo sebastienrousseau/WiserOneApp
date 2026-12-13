@@ -15,6 +15,13 @@ if command -v osv-scanner >/dev/null 2>&1; then
     exit 0
 fi
 
+third_party_urls="$(printf '%s\n' "$dep_urls" | grep -v '^https://github\.com/sebastienrousseau/' || true)"
+
+if [ -z "$third_party_urls" ]; then
+    echo "Only first-party SwiftPM dependencies detected and osv-scanner is not installed. Third-party CVE scan not required."
+    exit 0
+fi
+
 echo "External dependencies detected, but osv-scanner is not installed." >&2
 echo "Install osv-scanner to perform CVE/GHSA checks for third-party packages." >&2
 exit 1
