@@ -125,7 +125,7 @@ class QuoteViewController: NSViewController {
         button.image = logoImage
         button.imageScaling = .scaleProportionallyUpOrDown
         button.bezelStyle = .shadowlessSquare
-        button.refusesFirstResponder = true
+        button.refusesFirstResponder = false
         button.isBordered = false
         button.setButtonType(.momentaryChange)
         button.translatesAutoresizingMaskIntoConstraints = false
