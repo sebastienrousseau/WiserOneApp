@@ -29,5 +29,9 @@ jobs:
 
       - name: Validate workflow syntax with actionlint
         run: |
-          curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash | bash -s -- 1.7.7 /tmp
+          ACTIONLINT_VER="1.7.7"
+          ACTIONLINT_TAR="/tmp/actionlint.tar.gz"
+          curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VER}/actionlint_${ACTIONLINT_VER}_linux_amd64.tar.gz" -o "$ACTIONLINT_TAR"
+          tar -xzf "$ACTIONLINT_TAR" -C /tmp actionlint
           /tmp/actionlint -color || true
+          rm -f "$ACTIONLINT_TAR"
