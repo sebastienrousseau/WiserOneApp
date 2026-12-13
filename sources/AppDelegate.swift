@@ -115,6 +115,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
             button.attributedTitle = createFallbackStatusBarTitle()
         }
         button.toolTip = "WiserOne"
+        button.setAccessibilityLabel("WiserOne")
+        button.setAccessibilityHelp("Shows today's quote. Right-click for the menu.")
+        button.setAccessibilityRole(.button)
         button.target = self
         button.action = #selector(togglePopover(_:))
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
