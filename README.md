@@ -17,6 +17,8 @@
   <a href="#platform-support"><img src="https://img.shields.io/badge/macOS-13%2B-000000.svg?style=for-the-badge&logo=apple" alt="macOS 13+" /></a>
   <a href="#quality-gates"><img src="https://img.shields.io/badge/coverage-logic%2092%25%20%7C%20ui%2074%25-66c2a5.svg?style=for-the-badge" alt="Coverage" /></a>
   <a href="#license"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/WiserOneApp"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/WiserOneApp?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="https://www.bestpractices.dev/projects/18108"><img src="https://www.bestpractices.dev/projects/18108/badge" alt="OpenSSF Best Practices" height="28" /></a>
 </p>
 
 ---
