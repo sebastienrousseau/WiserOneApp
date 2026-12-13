@@ -19,7 +19,7 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/sebastienrousseau/SwiftCore.git", from: "0.0.1"),
+        .package(url: "https://github.com/sebastienrousseau/SwiftCore.git", from: "0.0.4"),
     ],
     targets: [
         .target(
