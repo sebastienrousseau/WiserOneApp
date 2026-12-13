@@ -1,5 +1,6 @@
 #if canImport(Foundation)
 import Foundation
+import SwiftCore
 
 /// The daily rotation, shared and pure.
 ///
@@ -15,9 +16,7 @@ public enum QuoteRotation {
     /// wiserone.com selects on `date.toordinal()`, Python's count of
     /// days since 0001-01-01. Matching the epoch is what makes the app
     /// and the site show the same quote on the same day.
-    public static let unixEpochOrdinal = 719_163
-
-    private static let secondsPerDay = 86_400.0
+    public static let unixEpochOrdinal = UTCDay.unixEpochOrdinal
 
     /// Days elapsed since 0001-01-01 for the given instant, in UTC.
     ///
@@ -25,7 +24,7 @@ public enum QuoteRotation {
     /// everywhere, rather than drifting with the machine's timezone and
     /// disagreeing with the website for most of the day.
     public static func dayNumber(for date: Date = Date()) -> Int {
-        unixEpochOrdinal + Int(floor(date.timeIntervalSince1970 / secondsPerDay))
+        UTCDay(date: date).gregorianOrdinal
     }
 
     /// Position in the pool for a day, wrapping in both directions.
