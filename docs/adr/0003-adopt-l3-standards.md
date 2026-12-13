@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Sebastien Rousseau -->
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
-# ADR 0001: Adopt L3 Repository Standards
+# ADR 0003: Adopt L3 Repository Standards
 
 - **Status**: Accepted
 - **Date**: 2026-12-13

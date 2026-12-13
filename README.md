@@ -101,7 +101,7 @@ Two rules follow, and breaking either is silent:
 - **Order is load-bearing.** Reordering or renumbering shifts which quote
   every future day shows.
 
-See [ADR 0001](doc/adr/0001-quote-pool-and-rotation.md).
+See [ADR 0001](docs/adr/0001-quote-pool-and-rotation.md).
 
 ## The corpus
 
@@ -146,7 +146,7 @@ sources/
 tests/
   core-tests/    coverage-gated tests for the core
   ui-tests/      everything else, including the AppKit lifecycle
-doc/             reference documentation
+docs/             reference documentation
 governance/      SBOM, checksums, validation records
 scripts/         bootstrap, quality, security, release
 config/          build and tooling configuration
@@ -172,8 +172,8 @@ half pure logic and half AppKit means nothing:
 
 Floors are ratchets. Raise them as coverage improves; never lower one to
 turn a red build green. The reasoning, and the list of lines that cannot
-be covered by any test, are in [`doc/TESTING.md`](doc/TESTING.md) and
-[ADR 0002](doc/adr/0002-coverage-by-scope.md).
+be covered by any test, are in [`docs/TESTING.md`](docs/TESTING.md) and
+[ADR 0002](docs/adr/0002-coverage-by-scope.md).
 
 ## Release artifacts
 
@@ -191,13 +191,13 @@ codesign-verified.
 
 | Document | Covers |
 |---|---|
-| [`doc/ARCHITECTURE.md`](doc/ARCHITECTURE.md) | Targets, the pool, selection, the menu-bar lifecycle |
-| [`doc/USER-GUIDE.md`](doc/USER-GUIDE.md) | Running the app, the corpus, troubleshooting |
-| [`doc/TESTING.md`](doc/TESTING.md) | Suite layout, the two coverage scopes, measurement traps |
-| [`doc/POLICIES.md`](doc/POLICIES.md) | Platforms, coverage, corpus rules, supply chain |
-| [`doc/REPOSITORY-LAYOUT.md`](doc/REPOSITORY-LAYOUT.md) | Where everything lives |
-| [`doc/adr/0001-quote-pool-and-rotation.md`](doc/adr/0001-quote-pool-and-rotation.md) | Why quotes are a pool, and why order matters |
-| [`doc/adr/0002-coverage-by-scope.md`](doc/adr/0002-coverage-by-scope.md) | Why coverage is gated in two scopes |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Targets, the pool, selection, the menu-bar lifecycle |
+| [`docs/USER-GUIDE.md`](docs/USER-GUIDE.md) | Running the app, the corpus, troubleshooting |
+| [`docs/TESTING.md`](docs/TESTING.md) | Suite layout, the two coverage scopes, measurement traps |
+| [`docs/POLICIES.md`](docs/POLICIES.md) | Platforms, coverage, corpus rules, supply chain |
+| [`docs/REPOSITORY-LAYOUT.md`](docs/REPOSITORY-LAYOUT.md) | Where everything lives |
+| [`docs/adr/0001-quote-pool-and-rotation.md`](docs/adr/0001-quote-pool-and-rotation.md) | Why quotes are a pool, and why order matters |
+| [`docs/adr/0002-coverage-by-scope.md`](docs/adr/0002-coverage-by-scope.md) | Why coverage is gated in two scopes |
 
 Compliance and supply-chain records live under `governance/`.
 

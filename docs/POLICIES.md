@@ -64,7 +64,7 @@ published by the website at
 
 ## Security
 
-Report vulnerabilities via [`.github/SECURITY.md`](../.github/SECURITY.md).
+Report vulnerabilities via [`SECURITY.md`](../SECURITY.md).
 
 The app reads only files inside its own bundle and writes only its log.
 It makes no network requests: the corpus ships with the binary, which is

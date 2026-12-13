@@ -13,3 +13,4 @@
 | [adr/0002-coverage-by-scope.md](adr/0002-coverage-by-scope.md) | Why coverage is gated in two scopes |
 
 Compliance and supply-chain records live under `governance/`.
+- [VERIFYING.md](VERIFYING.md): verifying signed commits and tags with `KEYS.asc`
