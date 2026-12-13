@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+cff-version: 1.2.0
+title: WiserOneApp
+message: >-
+  If you use this software in research or development, please cite it using
+  these metadata.
+type: software
+authors:
+  - given-names: Sebastien
+    family-names: Rousseau
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: https://github.com/sebastienrousseau/WiserOneApp
+url: https://github.com/sebastienrousseau/WiserOneApp
+abstract: >-
+  Swift macOS application with WiserOneCore library and UI.
+license: Apache-2.0 OR MIT

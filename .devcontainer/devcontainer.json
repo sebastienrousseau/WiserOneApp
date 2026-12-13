@@ -1,0 +1,13 @@
+{
+  "name": "WiserOneApp",
+  "image": "swift:6.2-noble",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "sswg.swift-lang",
+        "DavidAnson.vscode-markdownlint",
+        "editorconfig.editorconfig"
+      ]
+    }
+  }
+}
