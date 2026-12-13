@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
-# ADR 0002 — Coverage is gated in two scopes
+# ADR 0002 - Coverage is gated in two scopes
 
 **Status:** Accepted · **Date:** 2026-08-23
 
@@ -8,7 +8,7 @@
 
 The repository advertised a 100% coverage gate. It scoped to
 `sources/core/` and ran only `WiserOneCoreTests`, so it measured seven
-lines — and `sources/core/` at the time contained only
+lines - and `sources/core/` at the time contained only
 `QuoteResourceResolver`, which was dead code called from nowhere. The
 gate was protecting a decoy.
 
@@ -58,5 +58,5 @@ build fails to compile.
 making it meaningless for the logic.
 
 **Widen visibility on the private AppKit methods until 95% is
-reachable.** Loosens encapsulation for measurement — optimising into the
+reachable.** Loosens encapsulation for measurement - optimising into the
 instrument rather than improving the code.

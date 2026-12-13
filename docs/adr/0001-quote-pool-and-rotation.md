@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
-# ADR 0001 — Quotes are a pool, and order is load-bearing
+# ADR 0001 - Quotes are a pool, and order is load-bearing
 
 **Status:** Accepted · **Date:** 2026-08-23
 
@@ -35,7 +35,7 @@ QuoteRotation.index(forDayNumber:poolSize:)
 
 ## Consequences
 
-**The app and the website agree.** Same pool, same order, same ordinal —
+**The app and the website agree.** Same pool, same order, same ordinal:
 same quote on the same day. A test pins it against a known date.
 
 **Order became load-bearing, and that broke something immediately.** The
@@ -48,7 +48,7 @@ compared the two. Ordering is now by `id`.
 **Filenames stopped mattering, but the probe still checked them.**
 `ResourceBundleLocator` identified the resource bundle by looking for
 `01-quotes.json`, with a fallback matching the substring
-`"-quotes.json"` — which `quotes.json` does not contain. Both were
+`"-quotes.json"` - which `quotes.json` does not contain. Both were
 repointed.
 
 **Drift needs a build-time check.** The corpus lives in three
