@@ -12,7 +12,7 @@ if grep -RInE --binary-files=without-match \
     -e 'ASIA[0-9A-Z]{16}' \
     -e 'ghp_[A-Za-z0-9]{36}' \
     -e 'github_pat_[A-Za-z0-9_]{20,}' \
-    -e 'AIza[0-9A-Za-z\-_]{35}' \
+    -e 'AIza[0-9A-Za-z_-]{35}' \
     -e 'xox[baprs]-[A-Za-z0-9-]+' \
     -e '-----BEGIN (RSA|EC|OPENSSH|DSA|PGP) PRIVATE KEY-----' \
     -e '(^|[^A-Za-z])(SECRET|TOKEN|API[_-]?KEY|PASSWORD)[[:space:]]*=[[:space:]]*[^[:space:]]+' \
