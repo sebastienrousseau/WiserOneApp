@@ -14,7 +14,7 @@ set -euo pipefail
 # on mismatch and a warning when the endpoint cannot be reached, so a
 # flaky network does not redden an otherwise good build.
 
-CORPUS="${1:-Sources/reSources/quotes.json}"
+CORPUS="${1:-Sources/resources/quotes.json}"
 UPSTREAM="${WISERONE_POOL_URL:-https://wiserone.com/quotes.json}"
 
 if [ ! -f "$CORPUS" ]; then
