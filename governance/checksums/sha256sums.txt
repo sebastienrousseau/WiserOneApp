@@ -1,5 +1,5 @@
 # SHA-256 checksums for release artifacts
 # Regenerate with: ./scripts/security/update-artifact-checksums.sh
-3e21e5629d2fd4bb58ecb94dd001a38457f7f18896a8a6878ba74b86b22f725f  sources/resources/logo-menubar.svg
-b2006cda0adac0bf108095bdeef6f97b2180b6703a21450d39f16ce864e4b17c  sources/resources/logo.svg
-949729ad10f7dbd63b810bb178fdc66619b14f2ccbdba648fd78369ba98f795f  sources/resources/quotes.json
+3e21e5629d2fd4bb58ecb94dd001a38457f7f18896a8a6878ba74b86b22f725f  Sources/resources/logo-menubar.svg
+b2006cda0adac0bf108095bdeef6f97b2180b6703a21450d39f16ce864e4b17c  Sources/resources/logo.svg
+949729ad10f7dbd63b810bb178fdc66619b14f2ccbdba648fd78369ba98f795f  Sources/resources/quotes.json

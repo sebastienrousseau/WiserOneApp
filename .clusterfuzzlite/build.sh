@@ -11,5 +11,5 @@ swiftc -O -emit-module -emit-library -static \
 cd "$SRC/WiserOneApp"
 swiftc -O -parse-as-library -sanitize=fuzzer,address -static-stdlib \
   -I "$SRC/swiftcore-build" -L "$SRC/swiftcore-build" -lSwiftCore \
-  sources/core/QuoteRotation.swift .clusterfuzzlite/fuzz_target.swift \
+  Sources/core/QuoteRotation.swift .clusterfuzzlite/fuzz_target.swift \
   -o "$OUT/fuzz_target"
