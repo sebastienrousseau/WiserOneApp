@@ -11,7 +11,7 @@ README.md
 CONTRIBUTING.md
 doc/README.md
 scripts/README.md
-tests/README.md
+Tests/README.md
 governance/checksums/README.md
 config/README.md
 governance/sbom/README.md

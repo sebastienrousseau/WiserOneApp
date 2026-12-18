@@ -70,7 +70,7 @@ for entry in report.data {
         let path = file.filename
         if !path.contains(includeSubpath) { continue }
         if path.contains("/.build/") { continue }
-        if path.contains("/tests/") { continue }
+        if path.contains("/Tests/") { continue }
 
         lineCount += file.summary.lines.count
         lineCovered += file.summary.lines.covered

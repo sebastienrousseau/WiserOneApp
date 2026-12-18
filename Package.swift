@@ -25,12 +25,12 @@ let package = Package(
         .target(
             name: "WiserOneCore",
             dependencies: [.product(name: "SwiftCore", package: "SwiftCore")],
-            path: "sources/core"
+            path: "Sources/core"
         ),
         .executableTarget(
             name: "WiserOne",
             dependencies: ["WiserOneCore"],
-            path: "sources",
+            path: "Sources",
             exclude: ["core"],
             resources: [
                 .copy("assets.xcassets"),
@@ -40,12 +40,12 @@ let package = Package(
         .testTarget(
             name: "WiserOneCoreTests",
             dependencies: ["WiserOneCore"],
-            path: "tests/core-tests"
+            path: "Tests/core-tests"
         ),
         .testTarget(
             name: "WiserOneUITests",
             dependencies: ["WiserOne"],
-            path: "tests/ui-tests"
+            path: "Tests/ui-tests"
         )
     ],
     swiftLanguageModes: [.v5]

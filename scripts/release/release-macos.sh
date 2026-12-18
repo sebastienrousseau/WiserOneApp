@@ -115,9 +115,9 @@ EOF
 
 resolve_logo_svg() {
     for candidate in \
-        "$REPO_ROOT/sources/resources/logo.svg" \
-        "$REPO_ROOT/sources/assets.xcassets/logo.imageset/logo.svg" \
-        "$REPO_ROOT/sources/assets.xcassets/logo.svg"
+        "$REPO_ROOT/Sources/resources/logo.svg" \
+        "$REPO_ROOT/Sources/assets.xcassets/logo.imageset/logo.svg" \
+        "$REPO_ROOT/Sources/assets.xcassets/logo.svg"
     do
         if [ -f "$candidate" ]; then
             echo "$candidate"
@@ -207,7 +207,7 @@ build_icns_from_logo() {
     fi
 
     if [ ! -f "$master_png" ]; then
-        fallback_png="$REPO_ROOT/sources/assets.xcassets/AppIcon.appiconset/512x512@2x.png"
+        fallback_png="$REPO_ROOT/Sources/assets.xcassets/AppIcon.appiconset/512x512@2x.png"
         if [ ! -f "$fallback_png" ]; then
             echo "No icon source available for app bundle." >&2
             exit 1
@@ -248,7 +248,7 @@ build_app_bundle() {
     bundle_count=0
     for bundle in "$BIN_DIR"/*.bundle; do
         if [ -d "$bundle" ]; then
-            cp -R "$bundle" "$APP_PATH/Contents/Resources/"
+            cp -R "$bundle" "$APP_PATH/Contents/ReSources/"
             bundle_count=$((bundle_count + 1))
         fi
     done
@@ -257,7 +257,7 @@ build_app_bundle() {
         exit 1
     fi
 
-    build_icns_from_logo "$APP_PATH/Contents/Resources/AppIcon.icns"
+    build_icns_from_logo "$APP_PATH/Contents/ReSources/AppIcon.icns"
     write_info_plist
 }
 

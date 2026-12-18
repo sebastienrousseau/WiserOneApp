@@ -5,7 +5,7 @@ set -euo pipefail
 # nothing.
 #
 # The old gate reported 100% while measuring seven lines: it scoped to
-# sources/core/ and ran only WiserOneCoreTests. Across the whole app the
+# Sources/core/ and ran only WiserOneCoreTests. Across the whole app the
 # real figure was 66.90%.
 #
 # The split is by testability, not by convenience:
@@ -41,10 +41,10 @@ rows = []
 for item in json.load(open(path))["data"]:
     for f in item["files"]:
         name = f["filename"]
-        if "/sources/" not in name or "/.build/" in name:
+        if "/Sources/" not in name or "/.build/" in name:
             continue
         summary = f["summary"]["lines"]
-        rows.append((name.split("/sources/")[-1],
+        rows.append((name.split("/Sources/")[-1],
                      summary["covered"], summary["count"]))
 
 failed = False

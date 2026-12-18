@@ -65,9 +65,9 @@ PLIST
 
 resolve_logo_svg() {
     for candidate in \
-        "$REPO_ROOT/sources/resources/logo.svg" \
-        "$REPO_ROOT/sources/assets.xcassets/logo.imageset/logo.svg" \
-        "$REPO_ROOT/sources/assets.xcassets/logo.svg"
+        "$REPO_ROOT/Sources/resources/logo.svg" \
+        "$REPO_ROOT/Sources/assets.xcassets/logo.imageset/logo.svg" \
+        "$REPO_ROOT/Sources/assets.xcassets/logo.svg"
     do
         if [ -f "$candidate" ]; then
             echo "$candidate"
@@ -157,7 +157,7 @@ build_icns_from_logo() {
     fi
 
     if [ ! -f "$master_png" ]; then
-        fallback_png="$REPO_ROOT/sources/assets.xcassets/AppIcon.appiconset/512x512@2x.png"
+        fallback_png="$REPO_ROOT/Sources/assets.xcassets/AppIcon.appiconset/512x512@2x.png"
         if [ ! -f "$fallback_png" ]; then
             echo "No icon source available for app bundle." >&2
             exit 1
@@ -248,7 +248,7 @@ mkdir -p "$APP_PATH/Contents/MacOS" "$APP_PATH/Contents/Resources"
 cp "$BIN_PATH" "$APP_PATH/Contents/MacOS/$APP_NAME"
 chmod 755 "$APP_PATH/Contents/MacOS/$APP_NAME"
 copy_runtime_bundles "$BIN_DIR" "$APP_PATH/Contents/Resources"
-build_icns_from_logo "$APP_PATH/Contents/Resources/AppIcon.icns"
+build_icns_from_logo "$APP_PATH/Contents/ReSources/AppIcon.icns"
 write_info_plist "$APP_PATH/Contents/Info.plist"
 sign_app_bundle "$APP_PATH"
 
