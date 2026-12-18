@@ -50,9 +50,9 @@ LAUNCHER
 
 resolve_logo_svg() {
     for candidate in \
-        "$REPO_ROOT/sources/resources/logo.svg" \
-        "$REPO_ROOT/sources/assets.xcassets/logo.imageset/logo.svg" \
-        "$REPO_ROOT/sources/assets.xcassets/logo.svg"
+        "$REPO_ROOT/Sources/reSources/logo.svg" \
+        "$REPO_ROOT/Sources/assets.xcassets/logo.imageset/logo.svg" \
+        "$REPO_ROOT/Sources/assets.xcassets/logo.svg"
     do
         if [ -f "$candidate" ]; then
             echo "$candidate"

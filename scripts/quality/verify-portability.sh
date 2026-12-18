@@ -47,7 +47,7 @@ fi
 # 3) Hardcoded absolute local paths are not portable.
 absolute_path_hits="$(
     grep -RInE "/Users/|/home/|[A-Za-z]:\\\\" \
-        README.md CONTRIBUTING.md Package.swift Makefile docs scripts sources tests governance .github \
+        README.md CONTRIBUTING.md Package.swift Makefile docs scripts Sources Tests governance .github \
         2>/dev/null \
         | grep -v '^scripts/quality/verify-portability.sh:' \
         || true

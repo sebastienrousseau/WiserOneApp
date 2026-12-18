@@ -25,7 +25,7 @@ trap 'rm -f "$tmp_file"' EXIT INT TERM
 printf '# SHA-256 checksums for release artifacts\n' > "$tmp_file"
 printf '# Regenerate with: ./scripts/security/update-artifact-checksums.sh\n' >> "$tmp_file"
 
-find sources/resources -type f | LC_ALL=C sort | while IFS= read -r path; do
+find Sources/resources -type f | LC_ALL=C sort | while IFS= read -r path; do
     hash="$(checksum_file "$path")"
     printf '%s  %s\n' "$hash" "$path" >> "$tmp_file"
 done
