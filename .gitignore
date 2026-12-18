@@ -25,3 +25,4 @@ xcuserdata/
 
 # Exclude the entitlements file
 *.entitlements
+._*
